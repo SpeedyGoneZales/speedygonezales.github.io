@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toby Scholz — Solutions Architect</title>
+<meta name="description" content="Toby Scholz — Solutions Architect with 15+ years in IT and financial services. Trading integrations, FIX, cloud, C++ and Python.">
+<meta property="og:title" content="Toby Scholz — Solutions Architect">
+<meta property="og:description" content="Solutions Architect specializing in financial trading integrations, FIX, and secure cloud platforms. New York, NY.">
+<meta property="og:type" content="profile">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #e3e7ec;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5f8b;
+    --accent-soft: #e8f0f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e6e9ee;
+      --muted: #9aa5b4;
+      --line: #2a323d;
+      --bg: #12161c;
+      --card: #191f27;
+      --accent: #6fb1dd;
+      --accent-soft: #1d2a36;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .page {
+    max-width: 1040px;
+    margin: 48px auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    overflow: hidden;
+  }
+
+  /* Sidebar */
+  aside {
+    background: var(--accent-soft);
+    padding: 40px 32px;
+    border-right: 1px solid var(--line);
+  }
+  .name {
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .role {
+    margin: 6px 0 28px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .contact { list-style: none; padding: 0; margin: 0 0 8px; }
+  .contact li {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 10px; font-size: 0.95rem; word-break: break-word;
+  }
+  .contact svg { width: 16px; height: 16px; flex: none; fill: var(--muted); }
+
+  aside h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin: 32px 0 12px;
+    font-weight: 700;
+  }
+  .side-list { list-style: none; padding: 0; margin: 0; font-size: 0.92rem; }
+  .side-list li { margin: 0 0 8px; padding-left: 14px; position: relative; }
+  .side-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.6em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span {
+    font-size: 0.82rem; padding: 3px 10px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+  }
+
+  /* Main */
+  main { padding: 40px 48px; }
+  section + section { margin-top: 36px; }
+  main h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+  }
+  .profile p { margin: 0 0 12px; }
+
+  .job { margin: 0 0 28px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .job h3 { margin: 0; font-size: 1.08rem; font-weight: 650; }
+  .dates { color: var(--muted); font-size: 0.88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .org { color: var(--muted); font-size: 0.93rem; margin: 2px 0 10px; }
+  .job ul { margin: 0; padding-left: 20px; }
+  .job li { margin: 0 0 6px; }
+  .sub { margin-top: 12px; font-size: 0.93rem; color: var(--muted); font-weight: 600; }
+  .projects { margin-top: 6px; padding-left: 20px; }
+  .projects li strong { color: var(--ink); }
+
+  .edu { margin: 0 0 18px; }
+  .edu p { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.82rem;
+    margin: 0 auto 40px;
+  }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; margin: 0; border-radius: 0; border: 0; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 32px 24px; }
+    main { padding: 32px 24px; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --card: #fff; --accent-soft: #f3f6f9; }
+    body { font-size: 11pt; }
+    .page { margin: 0; border: 0; border-radius: 0; grid-template-columns: 230px 1fr; }
+    aside, main { padding: 24px; }
+    footer { display: none; }
+    .job { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <h1 class="name">Toby Scholz</h1>
+    <p class="role">Solutions Architect</p>
+
+    <ul class="contact">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        New York, NY
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <a href="https://www.linkedin.com/in/tobyscholz/" rel="me">linkedin.com/in/tobyscholz</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg>
+        <a href="https://github.com/SpeedyGoneZales" rel="me">github.com/SpeedyGoneZales</a>
+      </li>
+    </ul>
+
+    <h2>Primary Skills</h2>
+    <ul class="side-list">
+      <li>Software architecture &amp; integration design</li>
+      <li>Certified cloud engineer</li>
+      <li>C++, Python, TypeScript</li>
+      <li>FIX, FIX Orchestra</li>
+      <li>Enterprise Linux</li>
+    </ul>
+
+    <h2>Certifications &amp; Training</h2>
+    <ul class="side-list">
+      <li>Project Management Professional (PMI)</li>
+      <li>C++ Certified Associate Programmer</li>
+      <li>Python Certified Associate Programmer</li>
+      <li>AWS Certified Cloud Practitioner</li>
+      <li>Google Associate Cloud Engineer</li>
+      <li>Microsoft Azure Cloud Professional</li>
+      <li>Bloomberg Market Concepts</li>
+      <li>NASBA Strategic Negotiator</li>
+      <li>Pilot License</li>
+    </ul>
+
+    <h2>Languages</h2>
+    <ul class="side-list">
+      <li>German (native)</li>
+      <li>English (fluent)</li>
+      <li>Italian (conversational)</li>
+      <li>Thai, Spanish (beginner)</li>
+      <li>Latinum &amp; Graecum</li>
+    </ul>
+
+    <h2>Protocols &amp; Domains</h2>
+    <div class="tags">
+      <span>FIX</span><span>Swift</span><span>MQ</span><span>FTP</span>
+      <span>ETL</span><span>AWS</span><span>Azure</span><span>GCP</span>
+      <span>MiFID II</span><span>CAT</span><span>SFTR</span><span>FX</span>
+      <span>Fixed Income</span><span>Equities</span><span>Derivatives</span>
+    </div>
+  </aside>
+
+  <main>
+    <section class="profile">
+      <h2>Profile</h2>
+      <p>With more than fifteen years of experience in Information Technology, and eleven years in the financial services industry, my core responsibility has been finding prompt, viable, and apposite solutions to clients’ most complex requirements — facilitating their trading, valuation, and reporting flows securely, often on cloud platforms.</p>
+      <p>In the FIX Trading Community, I actively participate in the working group enhancing the FIX Orchestra protocol to enable automatic negotiation of parameters for trading, pricing, data exchange, and STP flows, as well as scenario-based test flows. Through this and previous roles I bring proficiency in a variety of languages (including C++ and Python), familiarity with SDLC procedures, software testing, cloud environments, and many industry-standard protocols and business workflows.</p>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Solution Architect</h3>
+          <span class="dates">Dec 2022 – Present</span>
+        </div>
+        <div class="org">Bloomberg L.P., Enterprise Technology Solutions · New York, NY</div>
+        <ul>
+          <li>Design and development of custom software solutions to facilitate data and trading integration (e.g. using ETL) of disparate financial systems</li>
+          <li>Management of project teams of typically 6–12 (often international) members, up to 8 projects at a time</li>
+          <li>Certifying regulatory compliance with SEC and local regulations as applicable</li>
+          <li>Secure cloud integrations with Amazon AWS, Microsoft Azure, Google GCP, and other cloud platforms</li>
+          <li>Mentoring junior coworkers and creating educational reference materials on our technology</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>FICC Implementation Specialist</h3>
+          <span class="dates">Nov 2019 – Nov 2022</span>
+        </div>
+        <div class="org">Bloomberg L.P., Electronic Trading Operations · London, UK</div>
+        <ul>
+          <li>Implementation of around 750 third-party client trading and order management systems with Bloomberg using FIX, Swift, FTP, and MQ</li>
+          <li>Automation of around 15 trading enablement and privileging systems</li>
+          <li>FX price discovery and FI liquidity discovery integrations (RFS, ESP, Options, MPF, RSP, RAP, OEP, TNP)</li>
+          <li>Regulatory compliance (MiFID, CAT, SFTR, APA) and OTC venue trading (SEFs, MTFs, OTFs)</li>
+          <li>FX interbank settlement and custodian flows (via Swift and FIX)</li>
+          <li>Order staging and reconciliation, clearing, and credit checking</li>
+        </ul>
+        <div class="sub">Internal projects</div>
+        <ul class="projects">
+          <li><strong>Commodity System Manager</strong> — enhancements to the commodity platform to integrate with the electronic trading infrastructure (C++, TypeScript, ComDB2)</li>
+          <li><strong>FX Algo Simulator</strong> — added support for commission and unsolicited cancellations and amendments to this client-facing onboarding and regression testing tool (Python)</li>
+          <li><strong>Workload Analysis</strong> — Jupyter notebook calculating and visualizing team workload distribution using internal APIs and seaborn</li>
+          <li><strong>FIGI Generator</strong> — takes client files of newly issued securities with CUSIPs, generates a FIGI where none exists, and registers it against the security in Bloomberg</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>FICC Implementation Manager</h3>
+          <span class="dates">May 2018 – Oct 2019</span>
+        </div>
+        <div class="org">Bloomberg L.P., Financial Products / Global Markets · London, UK</div>
+        <ul>
+          <li>Managed the integration of around 150 equity and listed derivatives flows into Bloomberg execution systems</li>
+          <li>Onboarding projects with the Bloomberg Desktop API (DAPI), mostly C++</li>
+          <li>Order staging into EMSX via FIX, and direct inter-platform order routing via EMSxNet</li>
+          <li>Automated and algorithmic order routing support (EQMB)</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Trading Software Analyst</h3>
+          <span class="dates">Sep 2015 – May 2018</span>
+        </div>
+        <div class="org">Itiviti London Ltd. (acquired by Broadridge in 2021) · London, UK</div>
+        <ul>
+          <li>Bespoke software development, including integration with third-party (particularly FIX-based) systems, apps on the Tbricks API, and customized pricing and volatility models</li>
+          <li>Worked with clients to implement key business flows in software, including market connections, pricing, algorithmic trading, and trade reporting</li>
+          <li>Partnered with sales to deliver, adapt, and configure new distributed software installations</li>
+          <li>Worked with stock exchanges and market data providers on software compatibility and feature completeness, particularly for MiFID II compliance</li>
+          <li>Troubleshooting mission-critical trading environments and identifying performance improvements</li>
+          <li>Systematic internalizers and dark pools</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Software Engineer</h3>
+          <span class="dates">Jan 2013 – Aug 2015</span>
+        </div>
+        <div class="org">TFG Financial Systems (acquired by Numerix in 2017) · London, UK</div>
+        <ul>
+          <li>Programming in C++, C#, and MSSQL, as well as scripting and web solutions</li>
+          <li>Developed risk, position, and exposure reports for compliance and middle-office use — in particular the Heston model for equity variance swaps and valuation of CME weather options</li>
+          <li>Implemented incoming FIX-based trade feeds</li>
+          <li>Integrated Wells Fargo’s SAFE-T transmission protocol into TFG’s software</li>
+          <li>Network design and implementation of TFG’s new datacenter in Kansas City, MO (IPv6, elliptic curve, AES, IPSec, TLS)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="job-head">
+          <h3 style="margin:0;font-size:1.02rem">BSc (Hons) Computing and IT — Open University</h3>
+          <span class="dates">2011 – 2017</span>
+        </div>
+        <p>Milton Keynes, UK · Graduated with distinction. Algorithms &amp; data structures, concurrent distributed systems design, logic &amp; discrete mathematics, cryptography, and networking. Included Cisco and Microsoft industry certifications.</p>
+      </div>
+      <div class="edu">
+        <div class="job-head">
+          <h3 style="margin:0;font-size:1.02rem">BMus (Hons) Opera &amp; Music Production — Guildhall School of Music and Drama</h3>
+          <span class="dates">2003 – 2007</span>
+        </div>
+        <p>London, UK · Classical singing, acting, performance, music theory and history, small business management, accounting, electronic music production.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Memberships &amp; Voluntary Roles</h2>
+      <div class="job">
+        <ul>
+          <li>Project Management Institute, New York Chapter</li>
+          <li>Association for Computing Machinery</li>
+          <li>United Nations Advocate, UNA New York Chapter</li>
+          <li>FIX Trading Community — FIX Orchestra Working Group and other initiatives</li>
+          <li>Bloomberg DE&amp;I Taskforce Initiative; LGBTQ+ and BPAC D&amp;I communities</li>
+          <li>Director of the Bloomberg Choir (London 2019–22, New York 2023)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Further Qualifications</h2>
+      <div class="job">
+        <ul>
+          <li>Bloomberg Data Analysis with Python — <a href="https://git.io/JYNTC">git.io/JYNTC</a></li>
+          <li>Understanding of a wide variety of financial instruments, risk, pricing, and MiFID II compliance</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>© Toby Scholz</footer>
+</body>
+</html>
