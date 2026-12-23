@@ -1,2 +1,1 @@
-# speedygonezales.github.io
-Website of Toby Scholz
+# Website of Toby Scholz
