@@ -43,7 +43,7 @@ a:hover { text-decoration: underline; }
 /* Sidebar */
 aside {
   background: var(--accent-soft);
-  padding: 40px 32px;
+  padding: 40px 31px;
   border-right: 1px solid var(--line);
 }
 .name {
